@@ -30,11 +30,24 @@ export default function Component() {
   const [messages, setMessages] = useState([]);
 
   const handleAkiraGenerateResponse = async () => {
-    const userPrompt = userMessageTemplate(prompt);
+    const text = (prompt || "").trim();
+    if (!text) return;
+    const userPrompt = userMessageTemplate(text);
     setMessages((prev) => [...prev, userPrompt]);
+    setPrompt("");
 
-    const akiraResponse = await AkiraGenerateResponse(prompt);
-    setMessages((prev) => [...prev, akiraResponse]);
+    try {
+      const akiraResponse = await AkiraGenerateResponse(text);
+      setMessages((prev) => [...prev, akiraResponse]);
+    } catch (error) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: [{ type: "text", text: "Something went wrong. Try again." }],
+        },
+      ]);
+    }
   };
 
   return (
@@ -47,7 +60,7 @@ export default function Component() {
             prefetch={false}
           >
             <BotIcon className="h-6 w-6" />
-            <span className="sr-only">ChatGPT</span>
+            <span className="sr-only">Akira</span>
           </Link>
           <nav className="hidden items-center gap-4 text-sm font-medium sm:flex">
             <Link
@@ -84,7 +97,7 @@ export default function Component() {
           </Button>
           <Button variant="ghost" size="icon" className="rounded-full">
             <img
-              src="/placeholder.svg"
+              src="/avatar.svg"
               width={32}
               height={32}
               className="rounded-full"
@@ -277,6 +290,7 @@ export default function Component() {
       <div className="max-w-2xl w-full sticky bottom-0 mx-auto py-2 flex flex-col gap-1.5 px-4 bg-background">
         <div className="relative">
           <Textarea
+            value={prompt || ""}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Message Akira..."
             name="message"
@@ -295,7 +309,7 @@ export default function Component() {
           </Button>
         </div>
         <p className="text-xs font-medium text-center text-neutral-700">
-          ChatGPT can make mistakes. Consider checking important information.
+          Akira can make mistakes. Consider checking important information.
         </p>
       </div>
     </div>
