@@ -124,7 +124,6 @@ export default function Component() {
                 <Card className="space-y-4 p-6">
                   <div className="flex items-start gap-4">
                     <Avatar>
-                      <AvatarImage src="/placeholder-user.jpg" alt="Avatar" />
                       <AvatarFallback>JD</AvatarFallback>
                     </Avatar>
                     <div>
@@ -141,7 +140,6 @@ export default function Component() {
                 <Card className="space-y-4 p-6">
                   <div className="flex items-start gap-4">
                     <Avatar>
-                      <AvatarImage src="/placeholder-user.jpg" alt="Avatar" />
                       <AvatarFallback>JA</AvatarFallback>
                     </Avatar>
                     <div>
@@ -159,7 +157,6 @@ export default function Component() {
                 <Card className="space-y-4 p-6">
                   <div className="flex items-start gap-4">
                     <Avatar>
-                      <AvatarImage src="/placeholder-user.jpg" alt="Avatar" />
                       <AvatarFallback>JB</AvatarFallback>
                     </Avatar>
                     <div>

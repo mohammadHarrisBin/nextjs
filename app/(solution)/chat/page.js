@@ -120,7 +120,6 @@ export default function Component() {
                 <Avatar className="w-8 h-8">
                   {message?.role === "user" ? (
                     <>
-                      <AvatarImage src="/placeholder-user.jpg" alt="Image" />
                       <AvatarFallback>YO</AvatarFallback>
                     </>
                   ) : (
